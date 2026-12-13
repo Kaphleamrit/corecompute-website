@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreCompute</title>
+<meta name="claude:search" content="Business website for CoreCompute, a Texas company that repairs, refurbishes, buys and recycles data center GPUs such as A100, H100, H200, B200 and B300, 8-GPU AI servers, Dell PowerEdge and other enterprise servers. Visitors watch a simulated diagnostic run, browse a filterable hardware table, compare repair with replacement, read the process and FAQ, and prepare a quote request. Clean, cool lab-instrument look with wide industrial headlines, a dark test-bench screen and green pass indicators.">
+<meta name="description" content="CoreCompute repairs, refurbishes and buys NVIDIA A100, H100, H200, B200 and B300 GPUs, 8-GPU AI servers, Dell PowerEdge and enterprise servers. Arlington, Texas, serving Dallas–Fort Worth and shipping nationwide.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* Tokens. Spacing scale: 4 8 12 16 24 32 48 64 96. Radius: 4 controls, 10 screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f2,#0e1316);--surface:light-dark(#f8fafa,#141b1f);--ink:light-dark(#15202b,#e4eaed);--steel:light-dark(#55626d,#97a5af);
+--line:light-dark(#cbd3d8,#263139);--pass:light-dark(#17864a,#3ccb7f);--fault:light-dark(#b85f12,#f0a04b);--err:light-dark(#b3261e,#ff8a80);
+--btn:light-dark(#15202b,#e4eaed);--btnink:light-dark(#f8fafa,#0e1316);--screen:#0c1114;
+--wide:"Archivo",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--wide);font-variation-settings:"wdth" 100;font-feature-settings:"tnum";overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--wide);font-variation-settings:"wdth" 122;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(64px,8vw,112px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--steel);max-width:58ch;font-size:18px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;border:1px solid var(--btn);background:var(--btn);color:var(--btnink);font:600 16px var(--wide);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,transform .1s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:2px solid var(--pass);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--steel);font-size:14px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;padding:10px max(4vw,16px);min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-variation-settings:"wdth" 118;font-size:18px}
+.brand img{border-radius:50%}
+nav{display:flex;gap:28px;margin-left:auto}
+nav a{text-decoration:none;color:var(--steel);font-weight:500;font-size:16px;padding:10px 0}
+nav a:hover,nav a[aria-current=true]{color:var(--ink)}
+header .btn{min-height:40px;padding:0 16px;font-size:15px}
+nav .mq{display:none}
+#menuBtn{display:none;margin-left:auto;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;font:600 15px var(--wide);cursor:pointer}
+@media(max-width:820px){nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--surface);border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 16px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}#menuBtn{display:block}nav .mq{display:block;color:var(--ink);font-weight:600;border-bottom:0}header .btn{display:none}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" width="36" height="36" alt="">CoreCompute</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a class="mq" href="#quote">Get a quote</a>
+    </nav>
+    <a class="btn" href="#quote">Get a quote</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main id="home">
+
+<style>
+.hero{padding-top:clamp(48px,6vw,88px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,64px);font-variation-settings:"wdth" 125;letter-spacing:-.02em;line-height:1.02}
+.hero .lead{font-size:clamp(17px,1.4vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding:0;list-style:none;color:var(--steel);font-size:15px}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{flex:none}
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1>We fix the GPUs and servers others replace.</h1>
+      <p class="lead">CoreCompute repairs, refurbishes and buys data center GPUs, 8-GPU AI servers and enterprise servers. You approve the price before we start, and nothing ships back until it passes a stress test.</p>
+      <div class="cta"><a class="btn" href="#quote">Get a repair quote</a><a class="btn alt" href="#hardware">See supported hardware</a></div>
+      <ul class="facts">
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>A100, H100, H200, B200, B300</li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dell, HPE, Lenovo, Supermicro</li>
+        <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Arlington, Texas · ships nationwide</li>
+      </ul>
+    </div>
+
+<style>
+.bench{background:var(--screen);color:#c9d3da;border-radius:10px;border:1px solid #1f2a31;box-shadow:0 1px 0 #ffffff10 inset,0 24px 48px -28px rgba(10,20,30,.55);overflow:hidden}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #1f2a31;font-size:14px;color:#8d9aa4}
+.bhead strong{color:#e4eaed;font-weight:600}
+.bstate{display:flex;align-items:center;gap:8px}
+.bstate i{width:8px;height:8px;border-radius:50%;background:#f0a04b}
+.bstate.ok i{background:#3ccb7f}
+.bbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.bview{padding:12px;border-right:1px solid #1f2a31;display:grid;align-items:center}
+.bview svg{width:100%;height:auto;display:block}
+.bside{display:grid;grid-template-rows:auto auto 1fr}
+.steps{list-style:none;margin:0;padding:12px 16px;display:grid;gap:6px;border-bottom:1px solid #1f2a31;font-size:14px}
+.steps li{display:flex;align-items:center;gap:10px;color:#5f6d77}
+.steps li b{width:18px;height:18px;border-radius:50%;border:1px solid #33424c;display:grid;place-items:center;font-size:11px;font-weight:600}
+.steps li.on{color:#e4eaed}.steps li.on b{border-color:#e4eaed}
+.steps li.done{color:#8d9aa4}.steps li.done b{border-color:#3ccb7f;background:#3ccb7f;color:#0c1114}
+.steps li.flt b{border-color:#f0a04b;background:#f0a04b;color:#0c1114}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #1f2a31}
+.read div{padding:10px 12px;border-right:1px solid #1f2a31}.read div:last-child{border-right:0}
+.read small{display:block;font-size:12px;color:#6f7d87}
+.read b{font-size:20px;font-weight:600;color:#e4eaed;font-variation-settings:"wdth" 110}
+.log{padding:10px 14px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#8d9aa4;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;max-height:170px;overflow:hidden}
+.log p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .f{color:#f0a04b}.log .k{color:#3ccb7f}
+.bfoot{padding:10px 16px;border-top:1px solid #1f2a31;font-size:13px;color:#6f7d87;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bfoot button{background:none;border:1px solid #33424c;color:#c9d3da;border-radius:4px;min-height:32px;padding:0 10px;font:500 13px var(--wide);cursor:pointer}
+@media(max-width:560px){.bbody{grid-template-columns:minmax(0,1fr)}.bview{border-right:0;border-bottom:1px solid #1f2a31}.log{min-height:120px}}
+</style>
+    <figure class="bench" style="margin:0" aria-label="Simulated diagnostic run on a GPU">
+      <div class="bhead"><strong>Bench 2 · H100 SXM</strong><span class="bstate" id="bState"><i></i><span id="bStateTxt">Scanning</span></span></div>
+      <div class="bbody">
+        <div class="bview">
+          <svg viewBox="0 0 600 420" role="img" aria-label="GPU board on a test bench. A scan finds a faulty power stage, it is reworked, and the GPU passes a load test.">
+            <defs>
+              <linearGradient id="kDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset=".55" stop-color="#a3b0bc"/><stop offset="1" stop-color="#5d6a76"/></linearGradient>
+              <linearGradient id="kHbm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5dde4"/><stop offset="1" stop-color="#6f7f8e"/></linearGradient>
+              <linearGradient id="kScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ccb7f" stop-opacity="0"/><stop offset=".85" stop-color="#3ccb7f" stop-opacity=".22"/><stop offset="1" stop-color="#3ccb7f"/></linearGradient>
+              <radialGradient id="kHeat" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f08a3c" stop-opacity=".75"/><stop offset="1" stop-color="#f08a3c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="kHot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0a04b" stop-opacity=".9"/><stop offset="1" stop-color="#f0a04b" stop-opacity="0"/></radialGradient>
+              <clipPath id="kClip"><rect x="20" y="20" width="560" height="380" rx="14"/></clipPath>
+            </defs>
+            <rect x="20" y="20" width="560" height="380" rx="14" fill="#10201a" stroke="#22392f" stroke-width="2"/>
+            <g stroke="#1c3a2e" stroke-width="2" fill="none" id="kTr"></g>
+            <g fill="#8e9aa5" stroke="#3a4653"><circle cx="44" cy="44" r="8"/><circle cx="556" cy="44" r="8"/><circle cx="44" cy="376" r="8"/><circle cx="556" cy="376" r="8"/></g>
+            <rect x="140" y="96" width="320" height="188" rx="10" fill="#28323b" stroke="#4f5f6e"/>
+            <g fill="url(#kHbm)" stroke="#2b3744"><rect x="156" y="108" width="50" height="50" rx="3"/><rect x="156" y="166" width="50" height="50" rx="3"/><rect x="156" y="224" width="50" height="50" rx="3"/><rect x="394" y="108" width="50" height="50" rx="3"/><rect x="394" y="166" width="50" height="50" rx="3"/><rect x="394" y="224" width="50" height="50" rx="3"/></g>
+            <rect x="218" y="108" width="164" height="166" rx="6" fill="url(#kDie)"/>
+            <path d="M228 116h56l-26 150h-30z" fill="#fff" opacity=".18"/>
+            <ellipse id="kHeatEl" cx="300" cy="191" rx="150" ry="118" fill="url(#kHeat)" opacity="0"/>
+            <g id="kCaps" fill="#8e9aa5"></g>
+            <g id="kInd"></g>
+            <circle id="kHotEl" cx="341" cy="331" r="32" fill="url(#kHot)" opacity="0"/>
+            <g clip-path="url(#kClip)"><rect id="kScanEl" x="20" y="-60" width="560" height="60" fill="url(#kScan)" opacity="0"/></g>
+            <g id="kRet" opacity="0" stroke="#f0a04b" fill="none" stroke-width="2"><circle cx="341" cy="331" r="22"/><path d="M341 293v14M341 355v14M303 331h14M365 331h14"/></g>
+            <g id="kLas" opacity="0"><line x1="341" y1="20" x2="341" y2="331" stroke="#fff" stroke-width="1.5"/><circle cx="341" cy="331" r="6" fill="#fff"/></g>
+            <g id="kSpk"></g>
+          </svg>
+        </div>
+        <div class="bside">
+          <ol class="steps" id="kSteps"></ol>
+          <div class="read"><div><small>Temp</small><b id="kT">34°C</b></div><div><small>Power</small><b id="kP">62 W</b></div><div><small>Mem errors</small><b id="kE">–</b></div></div>
+          <div class="log" id="kLog" aria-hidden="true"></div>
+        </div>
+      </div>
+      <figcaption class="bfoot"><span>Simulated run showing a typical repair. Readings are illustrative.</span><button type="button" id="kPause" aria-pressed="false">Pause</button></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+#services{border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end}
+.shead .lead{margin:0}
+.svcl{margin-top:48px;border-top:1px solid var(--ink)}
+.svcl a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.2fr) 24px;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .2s}
+.svcl a:hover{padding-left:12px;padding-right:0}
+.svcl a:hover .arw{transform:translateX(4px)}
+.svcl h3{font-size:clamp(19px,1.8vw,22px)}
+.svcl p{color:var(--steel)}
+.svcl .m{font-size:15px;color:var(--steel)}
+.arw{transition:transform .2s;align-self:center}
+@media(max-width:860px){.shead{grid-template-columns:minmax(0,1fr)}.svcl a{grid-template-columns:minmax(0,1fr) 24px;gap:6px 16px}.svcl p,.svcl .m{grid-column:1}.svcl .arw{grid-row:1;grid-column:2}}
+</style>
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="shead"><h2>What we repair</h2><p class="lead">Five kinds of work, all on hardware that costs too much to throw away. Open any line for models, common faults and what's included.</p></div>
+    <div class="svcl" id="svcList"></div>
+  </div>
+</section>
+
+<style>
+#hardware{background:var(--surface);border-block:1px solid var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-top:40px}
+.seg{display:inline-flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{flex:none;min-height:44px;padding:0 16px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--steel);font:500 15px var(--wide);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.srch{position:relative}
+.srch input{min-height:44px;width:min(280px,100%);padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:16px var(--wide)}
+table.hw{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+.hw th{text-align:left;font-weight:500;color:var(--steel);font-size:14px;padding:12px 16px 12px 0;border-bottom:1px solid var(--ink)}
+.hw td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.hw td:first-child{font-weight:600;font-variation-settings:"wdth" 110}
+.hw tr:hover td{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.hw .acts{display:flex;gap:16px;justify-content:flex-end;white-space:nowrap}
+.hw .acts a{min-height:44px;display:inline-flex;align-items:center}
+.empty{padding:48px 0;text-align:center;color:var(--steel)}
+.empty button{margin-top:16px}
+.tnote{color:var(--steel);font-size:14px;margin-top:16px}
+@media(max-width:600px){.hw thead{display:none}.hw tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}.hw td{border:0;padding:0}.hw td:nth-child(2){display:none}.hw td:nth-child(3),.hw td:nth-child(4){grid-column:1;color:var(--steel);font-size:15px}.hw td:nth-child(5){grid-column:2;grid-row:1/span 3;align-self:center}.hw .acts{flex-direction:column;gap:0;align-items:flex-end}}
+</style>
+<section class="band" id="hardware">
+  <div class="wrap">
+    <div class="shead"><h2>Supported hardware</h2><p class="lead">Every model below can be repaired, refurbished or sold to us. Ask for a quote straight from the row.</p></div>
+    <div class="tools">
+      <div class="seg" id="seg" role="group" aria-label="Filter by type"></div>
+      <label class="srch"><span class="sr">Search models</span><input id="q" type="search" placeholder="Search, e.g. H200 or R750" autocomplete="off"></label>
+    </div>
+    <table class="hw" aria-describedby="tnote">
+      <thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">Memory or size</th><th scope="col">Generation or use</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="hwBody"></tbody>
+    </table>
+    <div class="empty" id="hwEmpty" hidden><p>No models match “<span id="qEcho"></span>”.</p><button class="btn alt" type="button" id="qClear">Clear search</button><p style="margin-top:12px;font-size:15px">Not listed? Ask anyway in the <a class="link" href="#quote">quote form</a>.</p></div>
+    <p class="tnote" id="tnote">GPU memory is the largest standard configuration. Server memory is the total across 8 GPUs.</p>
+  </div>
+</section>
+
+<style>
+.proc{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+.proc li{position:relative;padding:28px 28px 0 0;border-top:2px solid var(--line);counter-increment:s}
+.proc li::before{content:counter(s);position:absolute;top:-15px;left:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font-weight:600;font-size:14px}
+.proc li:last-child{border-top-color:var(--pass)}
+.proc li:last-child::before{background:var(--pass);border-color:var(--pass);color:var(--bg)}
+.proc h3{margin:8px 0 8px}
+.proc p{color:var(--steel);font-size:16px}
+@media(max-width:900px){.proc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
+@media(max-width:520px){.proc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="shead"><h2>How a repair works</h2><p class="lead">The same four steps for a single card or a full rack. You decide at step two whether the repair is worth it.</p></div>
+    <ol class="proc">
+      <li><h3>Diagnose</h3><p>We test power, memory, cooling and connectivity to find the root cause, not just the symptom.</p></li>
+      <li><h3>Approve the quote</h3><p>You get a fixed price and the fault we found. If you'd rather not repair, we can buy the unit instead.</p></li>
+      <li><h3>Repair</h3><p>Board-level rework or part replacement, then a clean-up and thermal service.</p></li>
+      <li><h3>Pass the load test</h3><p>Sustained full load while we watch temperatures and errors. It ships back only after it passes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#compare{background:var(--surface);border-block:1px solid var(--line)}
+table.cmp{width:100%;border-collapse:collapse;margin-top:40px;font-size:16px}
+.cmp th,.cmp td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{font-weight:600;border-bottom:1px solid var(--ink);font-variation-settings:"wdth" 110}
+.cmp tbody th{font-weight:500;color:var(--steel)}
+.cmp .us{color:var(--ink)}
+.cmp thead .us{color:var(--pass)}
+.cmp td span{display:flex;gap:8px}
+.cmp svg{flex:none;margin-top:4px}
+.y{color:var(--pass)}.n{color:var(--steel)}.s{color:var(--fault)}
+</style>
+<section class="band" id="compare">
+  <div class="wrap">
+    <div class="shead"><h2>Repair, RMA or replace?</h2><p class="lead">When a GPU fails, a new purchase order isn't the only option. Here's how the choices usually compare.</p></div>
+    <div class="scroll"><table class="cmp stack" id="cmp"></table></div>
+  </div>
+</section>
+
+<style>
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px}
+.sell ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.sell li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sell li span{color:var(--steel);text-align:right}
+.sell .btn{margin-top:32px}
+.sell .note{margin-top:24px;padding-left:16px;border-left:2px solid var(--fault);color:var(--steel);font-size:15px;max-width:48ch}
+@media(max-width:860px){.sell{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sell">
+  <div class="wrap sell">
+    <div>
+      <h2>Sell us your hardware</h2>
+      <p class="lead">Decommissioning a cluster or holding failed units? Send a list, working or not, and we'll reply with an offer. Anything we can't reuse goes to a responsible recycler.</p>
+      <a class="btn" href="#quote" data-svc="Selling my hardware">Send us your list</a>
+      <p class="note">Wipe or remove every drive before handing hardware over.</p>
+    </div>
+    <ul aria-label="What we buy">
+      <li>Data center GPUs<span>A100 to B300</span></li>
+      <li>8-GPU AI servers<span>Working or not</span></li>
+      <li>Dell PowerEdge<span>Servers and spares</span></li>
+      <li>Other enterprise servers<span>HPE, Lenovo, Supermicro</span></li>
+      <li>Components<span>CPUs, memory, PSUs, NICs</span></li>
+      <li>Mixed e-waste<span>Bulk lots, pickup in DFW</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+#faq{border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:600;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{color:var(--steel);padding:0 0 22px;max-width:60ch}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq">
+  <div class="wrap faq">
+    <div><h2>Common questions</h2><p class="lead">Anything else, ask in the quote form and a technician will answer.</p></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<style>
+#quote{background:var(--surface);border-top:1px solid var(--line)}
+.qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px 64px}
+.qinfo dl{margin:32px 0 0;display:grid;gap:20px}
+.qinfo dt{font-size:14px;color:var(--steel)}
+.qinfo dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+form{display:grid;gap:20px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fld{display:grid;gap:6px}
+.fld label{font-weight:500;font-size:15px}
+.fld label span{color:var(--steel);font-weight:400}
+input,select,textarea{font:16px var(--wide);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:11px 12px;min-height:48px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--steel)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pass) 35%,transparent)}
+[aria-invalid=true]{border-color:var(--err)!important}
+.err{color:var(--err);font-size:14px;min-height:0}
+textarea{min-height:120px;resize:vertical}
+.fhint{color:var(--steel);font-size:14px}
+#done{border:1px solid var(--pass);border-radius:10px;padding:24px;background:var(--bg)}
+#done h3{display:flex;align-items:center;gap:10px;color:var(--pass)}
+#done pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px;margin:16px 0;color:var(--ink)}
+#done .cta{margin-top:0}
+#done p{color:var(--steel)}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="quote">
+  <div class="wrap qgrid">
+    <div class="qinfo">
+      <h2>Get a quote</h2>
+      <p class="lead">Describe the hardware and the fault. We reply by email with a price or the next diagnostic step.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a class="link" href="mailto:core.wavecompute@gmail.com">core.wavecompute@gmail.com</a></dd></div>
+        <div><dt>Location</dt><dd>Arlington, Texas</dd></div>
+        <div><dt>Service area</dt><dd>Drop-off and pickup in Dallas–Fort Worth, shipping from anywhere in the US</dd></div>
+      </dl>
+    </div>
+    <div>
+      <form id="qf" novalidate>
+        <div class="row">
+          <div class="fld"><label for="fName">Name</label><input id="fName" autocomplete="name" aria-describedby="eName" required><p class="err" id="eName"></p></div>
+          <div class="fld"><label for="fEmail">Work email</label><input id="fEmail" type="email" autocomplete="email" aria-describedby="eEmail" required><p class="err" id="eEmail"></p></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="fType">Service</label>
+            <select id="fType"><option>Data center GPU repair</option><option>AI server repair</option><option>Refurbished AI server or GPU</option><option>Dell PowerEdge server</option><option>Other enterprise server</option><option>Selling my hardware</option><option>E-waste recycling</option></select></div>
+          <div class="fld"><label for="fModel">Model <span>(optional)</span></label><input id="fModel" list="models" placeholder="e.g. H100 SXM"><datalist id="models"></datalist></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="fQty">Quantity</label><input id="fQty" type="number" min="1" value="1" inputmode="numeric" aria-describedby="eQty"><p class="err" id="eQty"></p></div>
+          <div class="fld"><label for="fForm">Form factor</label><select id="fForm"><option>PCIe card</option><option>SXM module</option><option>Full server</option><option>Not sure</option></select></div>
+        </div>
+        <div class="fld"><label for="fMsg">What's wrong</label><textarea id="fMsg" placeholder="e.g. 2 × H100 SXM, one not detected after a power event" aria-describedby="eMsg fMsgH" required></textarea><p class="err" id="eMsg"></p><p class="fhint" id="fMsgH">Error messages, when it started and what you've tried all help.</p></div>
+        <div><button class="btn" type="submit">Prepare request</button></div>
+      </form>
+      <div class="done" id="done" hidden tabindex="-1">
+        <h3><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 11.5l3.5 3.5 6.5-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>Request prepared</h3>
+        <p style="margin-top:8px">Email it to core.wavecompute@gmail.com. Copy the text below or open it in your email app.</p>
+        <pre id="out"></pre>
+        <div class="cta"><button class="btn" type="button" id="copyBtn">Copy request</button><a class="btn alt" id="mailBtn" href="mailto:core.wavecompute@gmail.com">Open in email app</a><button class="btn alt" type="button" id="editBtn">Edit</button></div>
+        <p id="copyMsg" role="status" style="margin-top:12px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+#detail:focus{outline:none}
+#detail .crumb{font-size:15px;color:var(--steel);margin-bottom:24px}
+#detail .crumb a{color:var(--steel)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.dgrid h1{font-size:clamp(32px,4.2vw,54px);font-variation-settings:"wdth" 125;letter-spacing:-.02em}
+.dart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.dart svg{width:100%;height:auto;display:block}
+.models{margin-top:28px;font-size:15px;color:var(--steel)}
+.models b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.dcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;border-top:1px solid var(--ink);padding-top:32px}
+.dcols h3{margin-bottom:16px}
+.dcols ul{margin:0;padding:0;list-style:none}
+.dcols li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--steel)}
+.dnext{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:32px}
+.dnext nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0;position:static;background:none;border:0;padding:0}
+@media(max-width:900px){.dgrid,.dcols{grid-template-columns:minmax(0,1fr)}.dcols{gap:32px}}
+</style>
+<main id="detail" hidden tabindex="-1"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:40px max(4vw,16px) 48px;color:var(--steel);font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px}
+footer .fl{display:flex;gap:12px;align-items:center}
+footer .fl b{color:var(--ink);font-weight:600}
+footer nav{display:flex;gap:20px;flex-wrap:wrap;margin:0;position:static;background:none;border:0;padding:0}
+footer small{grid-column:1/-1;font-size:13px;max-width:90ch}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fl"><img src="logo.png" width="44" height="44" alt="Built Compute logo" style="border-radius:50%"><p><b>CoreCompute</b>, a trade name of Built Compute LLC, Arlington, Texas</p></div>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#hardware">Hardware</a><a href="#quote">Get a quote</a></nav>
+    <small>© 2026 Built Compute LLC. CoreCompute is an independent repair company and is not affiliated with NVIDIA, Dell, HPE, Lenovo, Supermicro or Cisco. Product names are trademarks of their owners. Illustrations are generic and don't depict any manufacturer's product.</small>
+  </div>
+</footer>
+
+<script>
+{
+  let uid=0;
+  const box=(x,y,w,h,d,front,top,side,r=6)=>`<path d="M${x} ${y} l${d} ${-d*.6} h${w} l${-d} ${d*.6}z" fill="${top}"/><path d="M${x+w} ${y} l${d} ${-d*.6} v${h} l${-d} ${d*.6}z" fill="${side}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${front}"/>`;
+  const defs=i=>`<defs>
+    <linearGradient id="${i}br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8c99"/><stop offset=".22" stop-color="#e9eef3"/><stop offset=".45" stop-color="#9aa7b4"/><stop offset=".7" stop-color="#d4dce4"/><stop offset="1" stop-color="#6c7986"/></linearGradient>
+    <linearGradient id="${i}dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a333d"/><stop offset=".5" stop-color="#171d24"/><stop offset="1" stop-color="#0c1015"/></linearGradient>
+    <linearGradient id="${i}sd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c242d"/><stop offset="1" stop-color="#07090c"/></linearGradient>
+    <linearGradient id="${i}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="${i}pf" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#2b353f"/><circle cx="3" cy="3" r="1.7" fill="#040609"/></pattern>
+    <pattern id="${i}fn" width="5" height="12" patternUnits="userSpaceOnUse"><rect width="5" height="12" fill="#3a4653"/><rect width="2" height="12" fill="#dfe6ec"/><rect x="2" width="1" height="12" fill="#97a4b1"/></pattern>
+    <pattern id="${i}sl" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#151b22"/><rect x="2" y="3" width="7" height="2" rx="1" fill="#030405"/></pattern>
+    <filter id="${i}bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="${i}so" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>`;
+  const led=(x,y,c,i,r=2)=>`<circle cx="${x}" cy="${y}" r="${r*2.6}" fill="${c}" opacity=".7" filter="url(#${i}bl)"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.35}" fill="#fff" opacity=".8"/>`;
+  const screw=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#9aa7b4" stroke="#3a4653"/><path d="M${x-r*.6} ${y}h${r*1.2}M${x} ${y-r*.6}v${r*1.2}" stroke="#3a4653" stroke-width="1"/>`;
+  const shadow=(cx,cy,rx,ry,i)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity=".28" filter="url(#${i}so)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.85}" ry="${ry*.6}" fill="#000" opacity="0" filter="url(#${i}so)"/>`;
+  const art = {
+    ai(){const i='a'+(++uid);let t='',b='',f='';
+      for(let k=0;k<4;k++){const cx=96+k*64;f+=`<circle cx="${cx}" cy="108" r="24" fill="none" stroke="#0b0f14" stroke-width="5" opacity=".9"/><circle cx="${cx}" cy="108" r="6" fill="#0b0f14"/>`}
+      for(let r=0;r<2;r++)for(let k=0;k<4;k++){const x=56+k*68,y=148+r*34;t+=`<rect x="${x}" y="${y}" width="62" height="28" rx="3" fill="url(#${i}dk)" stroke="#36424e"/><rect x="${x+4}" y="${y+4}" width="34" height="20" rx="2" fill="url(#${i}pf)"/><rect x="${x+42}" y="${y+5}" width="6" height="18" rx="3" fill="url(#${i}br)"/>${led(x+55,y+14,'#22b864',i,1.8)}`}
+      for(let k=0;k<12;k++){const x=56+k*22.5;b+=`<rect x="${x}" y="218" width="19" height="22" rx="2" fill="#10151b" stroke="#36424e"/><rect x="${x+3}" y="221" width="13" height="10" fill="url(#${i}pf)"/>${led(x+6,236,k%5===3?'#ffb020':'#38e08a',i,1.3)}`}
+      return `<svg viewBox="0 0 400 300" role="img" aria-label="Realistic illustration of a rack-mounted 8-GPU AI server with a perforated front grille, eight GPU sleds with status lights and a row of drive bays">${defs(i)}${shadow(205,268,175,16,i)}
+      <path d="M44 72 l40 -24 h300 l-40 24z" fill="url(#${i}br)"/><path d="M44 72 l40 -24 h300 l-40 24z" fill="url(#${i}sh)"/><path d="M120 58h220M100 66h230" stroke="#6c7986" stroke-width=".8" opacity=".6"/>
+      <path d="M344 72 l40 -24 v178 l-40 24z" fill="url(#${i}sd)"/><path d="M350 92 l28 -17 v40 l-28 17z" fill="url(#${i}sl)" opacity=".9"/><path d="M350 160 l28 -17 v40 l-28 17z" fill="url(#${i}sl)" opacity=".9"/>
+      <rect x="44" y="72" width="300" height="178" rx="4" fill="url(#${i}dk)"/><rect x="44" y="72" width="300" height="178" rx="4" fill="url(#${i}sh)"/>
+      <rect x="54" y="82" width="280" height="54" rx="3" fill="url(#${i}pf)"/>${f}<rect x="54" y="82" width="280" height="54" rx="3" fill="url(#${i}sh)"/>
+      <rect x="54" y="140" width="280" height="3" rx="1.5" fill="#22b864"/><rect x="54" y="138" width="280" height="7" rx="3" fill="#22b864" opacity=".45" filter="url(#${i}bl)"/>
+      ${t}${b}
+      <rect x="36" y="72" width="14" height="178" rx="3" fill="url(#${i}br)"/><rect x="338" y="72" width="14" height="178" rx="3" fill="url(#${i}br)"/>${screw(43,86)}${screw(43,236)}${screw(345,86)}${screw(345,236)}
+      ${led(345,160,'#22b864',i,3)}</svg>`},
+    rack(){const i='r'+(++uid);
+      const unit=(y,h,n,rows)=>{let c='';const bw=(214-(n-1)*3)/n,bh=(h-12-(rows-1)*3)/rows;
+        for(let r=0;r<rows;r++)for(let k=0;k<n;k++){const x=62+k*(bw+3),yy=y+6+r*(bh+3);c+=`<rect x="${x}" y="${yy}" width="${bw}" height="${bh}" rx="1.5" fill="#10151b" stroke="#3a4653"/><rect x="${x+2}" y="${yy+2}" width="${bw-4}" height="${bh*.45}" fill="url(#${i}pf)"/>${led(x+4,yy+bh-4,(k+r)%7===4?'#ffb020':'#38e08a',i,1.1)}`}
+        return `<path d="M40 ${y} l34 -20 h316 l-34 20z" fill="url(#${i}br)"/><path d="M356 ${y} l34 -20 v${h} l-34 20z" fill="url(#${i}sd)"/><rect x="40" y="${y}" width="316" height="${h}" rx="3" fill="url(#${i}dk)"/><rect x="40" y="${y}" width="316" height="${h}" rx="3" fill="url(#${i}sh)"/>${c}<rect x="284" y="${y+6}" width="58" height="${h-12}" rx="2" fill="url(#${i}pf)"/><rect x="30" y="${y}" width="16" height="${h}" rx="3" fill="url(#${i}br)"/><rect x="350" y="${y}" width="16" height="${h}" rx="3" fill="url(#${i}br)"/>${screw(38,y+h/2)}${screw(358,y+h/2)}${led(276,y+h/2,'#22b864',i,2.2)}`};
+      return `<svg viewBox="0 0 400 300" role="img" aria-label="Realistic illustration of three stacked rack servers with brushed metal lids, drive caddies with green status lights and perforated vents">${defs(i)}${shadow(205,272,175,14,i)}${unit(214,40,10,1)}${unit(134,74,6,3)}${unit(84,44,10,1)}</svg>`},
+    tower(){const i='t'+(++uid);let b='';for(let k=0;k<4;k++){const y=86+k*24;b+=`<rect x="124" y="${y}" width="112" height="20" rx="2" fill="#10151b" stroke="#3a4653"/><rect x="128" y="${y+3}" width="80" height="9" fill="url(#${i}pf)"/><rect x="212" y="${y+4}" width="18" height="12" rx="2" fill="url(#${i}br)"/>${led(130,y+16,'#38e08a',i,1.2)}`}
+      return `<svg viewBox="0 0 400 300" role="img" aria-label="Realistic illustration of a tower server with brushed metal side panel, front drive bays with status lights and a perforated front bezel">${defs(i)}${shadow(215,272,140,14,i)}
+      <path d="M110 60 l70 -40 h0 v0 h-0z" fill="none"/><path d="M110 60 l64 -36 h140 l-64 36z" fill="url(#${i}br)"/><path d="M250 60 l64 -36 v206 l-64 36z" fill="url(#${i}br)"/><path d="M250 60 l64 -36 v206 l-64 36z" fill="#000" opacity=".35"/><path d="M262 120 l40 -23 v70 l-40 23z" fill="url(#${i}sl)"/>
+      <rect x="110" y="60" width="140" height="206" rx="8" fill="url(#${i}dk)"/><rect x="110" y="60" width="140" height="206" rx="8" fill="url(#${i}sh)"/>
+      <rect x="118" y="70" width="124" height="10" rx="5" fill="url(#${i}br)"/>${b}
+      <rect x="124" y="186" width="112" height="2.5" rx="1" fill="#22b864"/><rect x="124" y="184" width="112" height="7" rx="3" fill="#22b864" opacity=".45" filter="url(#${i}bl)"/>
+      <rect x="124" y="196" width="112" height="58" rx="3" fill="url(#${i}pf)"/>${led(230,74,'#22b864',i,2.6)}</svg>`},
+    gpu(){const i='g'+(++uid);let caps='';for(let r=0;r<2;r++)for(let k=0;k<6;k++)caps+=`<rect x="${168+k*8}" y="${226+r*8}" width="5" height="4" rx="1" fill="#9aa7b4"/>`;
+      return `<svg viewBox="0 0 400 300" role="img" aria-label="Realistic illustration of a passively cooled data center PCIe GPU card with a heatsink fin window, and an SXM-style GPU module with a metal heat spreader and memory stacks">${defs(i)}${shadow(200,276,180,12,i)}
+      <path d="M34 78 l26 -16 h286 l-26 16z" fill="url(#${i}br)"/><path d="M60 62 h286" stroke="#fff" stroke-opacity=".6"/>
+      <rect x="34" y="78" width="286" height="104" rx="6" fill="url(#${i}dk)"/>
+      <rect x="50" y="92" width="210" height="62" rx="4" fill="url(#${i}fn)"/><rect x="50" y="92" width="210" height="62" rx="4" fill="none" stroke="#0b0f14" stroke-width="3"/><rect x="50" y="92" width="210" height="62" rx="4" fill="url(#${i}sh)"/>
+      <rect x="270" y="92" width="38" height="62" rx="3" fill="url(#${i}pf)"/>
+      <rect x="50" y="162" width="258" height="3" rx="1.5" fill="#22b864"/><rect x="50" y="160" width="258" height="7" rx="3" fill="#22b864" opacity=".45" filter="url(#${i}bl)"/>
+      <rect x="34" y="78" width="286" height="104" rx="6" fill="url(#${i}sh)"/>
+      <path d="M320 78 l26 -16 v104 l-26 16z" fill="url(#${i}sd)"/>
+      <rect x="320" y="60" width="16" height="132" rx="2" fill="url(#${i}br)"/><g fill="#1a2028">${[0,1,2,3,4,5].map(k=>`<rect x="324" y="${76+k*16}" width="8" height="10" rx="2"/>`).join('')}</g>
+      <rect x="230" y="70" width="40" height="10" rx="2" fill="#0b0f14"/><g fill="#2a333d">${[0,1,2,3].map(k=>`<rect x="${233+k*9}" y="72" width="6" height="6" rx="1"/>`).join('')}</g>
+      <rect x="40" y="182" width="262" height="8" fill="#0f2a24"/><rect x="96" y="188" width="150" height="9" rx="1" fill="#c9a24b"/><g stroke="#7a5f22">${Array.from({length:14},(_,k)=>`<path d="M${104+k*10} 188v9"/>`).join('')}</g>
+      ${led(44,86,'#38e08a',i,1.8)}
+      <g transform="translate(118 206)"><rect width="190" height="62" rx="5" fill="#0f1a16" stroke="#2f3d36"/>${screw(10,10,4)}${screw(180,10,4)}${screw(10,52,4)}${screw(180,52,4)}
+      <rect x="62" y="8" width="66" height="46" rx="4" fill="url(#${i}br)"/><rect x="62" y="8" width="66" height="46" rx="4" fill="url(#${i}sh)"/><rect x="62" y="8" width="66" height="46" rx="4" fill="none" stroke="#22b864" stroke-width="1.2"/>
+      ${[26,44,134,152].map(x=>`<rect x="${x}" y="11" width="14" height="18" rx="2" fill="#c9d3dc" stroke="#55626f"/><rect x="${x}" y="33" width="14" height="18" rx="2" fill="#c9d3dc" stroke="#55626f"/>`).join('')}</g>
+      <text x="34" y="296" font-family="Geist,sans-serif" font-size="12" fill="#93a4b6">PCIe card</text><text x="250" y="296" font-family="Geist,sans-serif" font-size="12" fill="#93a4b6">SXM-style module</text></svg>`},
+    recycle(){const i='c'+(++uid);return `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration of a metal crate of old circuit boards and parts with recycling arrows above it">${defs(i)}${shadow(200,272,160,14,i)}
+      <g transform="rotate(-12 150 150)"><rect x="100" y="96" width="110" height="80" rx="6" fill="#0f3a30" stroke="#1f5a4a"/><rect x="120" y="112" width="34" height="30" rx="3" fill="url(#${i}br)"/><g fill="#c9a24b"><rect x="104" y="168" width="70" height="6"/></g><rect x="164" y="112" width="30" height="10" fill="#26323f"/><rect x="164" y="128" width="30" height="10" fill="#26323f"/></g>
+      <g transform="rotate(10 250 150)"><rect x="200" y="100" width="100" height="70" rx="6" fill="url(#${i}dk)" stroke="#3a4653"/><rect x="210" y="110" width="80" height="50" rx="3" fill="url(#${i}fn)"/></g>
+      <path d="M80 170 l30 -18 h240 l-30 18z" fill="url(#${i}br)"/><path d="M320 170 l30 -18 v90 l-30 18z" fill="url(#${i}sd)"/><rect x="80" y="170" width="240" height="90" rx="6" fill="url(#${i}dk)"/><rect x="92" y="182" width="216" height="66" rx="4" fill="url(#${i}sl)"/><rect x="80" y="170" width="240" height="90" rx="6" fill="url(#${i}sh)"/>
+      <g fill="none" stroke="#22b864" stroke-width="6" stroke-linecap="round"><path d="M170 52 a34 34 0 0 1 56 6"/><path d="M232 86 a34 34 0 0 1 -50 16"/></g><path d="M222 44 l10 16 -18 2z" fill="#22b864"/><path d="M180 108 l-16 -6 12 -14z" fill="#22b864"/></svg>`}
+  };
+
+
+
+  const pages = {
+    'ai-servers':{tag:'AI servers',img:'ai',svc:'AI server repair',title:'AI server repair and refurbished systems',
+      intro:'Repair and refurbishment for 8-GPU AI servers built on A100, H100, H200, B200 and B300. We diagnose the whole system, from GPU modules and baseboards to power, cooling and networking.',
+      chips:['A100','H100','H200','B200','B300','8-GPU systems'],
+      cols:[['What we repair',['GPU modules and GPU baseboards','NVLink and NVSwitch connectivity faults','Power supplies and power distribution','Fan modules and cooling','Motherboard, CPU and memory','Network adapter faults']],
+            ['Common problems',['GPU not detected or dropping off the bus','Xid errors and crashes under load','Overheating and throttling','ECC memory errors','System will not power on','Fan or power supply failure']],
+            ['Refurbished systems',['Full diagnostics and burn-in testing','Failed parts replaced','Configured to your requirements','Full systems or individual GPU modules']]]},
+    'gpu-repair':{tag:'GPUs',img:'gpu',svc:'Data center GPU repair',title:'Data center GPU repair',
+      intro:'Board-level diagnosis and repair of A100, H100, H200, B200 and B300 GPUs in PCIe card and SXM module form factors.',
+      chips:['A100','H100','H200','B200','B300','PCIe','SXM'],
+      cols:[['What we repair',['Power stages and VRMs','Board-level component replacement','Connector and PCB damage','Thermal interface and heatsink service','Firmware and configuration issues']],
+            ['Common problems',['Card or module not detected','Crashes or errors under load','Overheating and throttling','Memory and ECC errors','Physical or shipping damage']],
+            ['Refurbished GPUs',['Cleaned and thermally serviced','Stress tested under load','Inspected and graded','Single units or bulk lots']]]},
+    'dell-servers':{tag:'Dell',img:'rack',svc:'Dell PowerEdge server',title:'Dell PowerEdge server repair',
+      intro:'Repair, parts replacement and refurbishment for Dell PowerEdge rack and tower servers, for single machines or whole racks.',
+      chips:['PowerEdge R640','R650','R740','R750','R760','R7525','T550','T640'],
+      cols:[['What we repair',['Motherboard faults','iDRAC and BIOS issues','RAID controllers and drives','Power supplies and fans','Memory and CPU faults']],
+            ['Common problems',['Server will not POST','Hardware errors on the front panel','Drive or RAID failure','Power supply redundancy lost','Overheating and loud fans']],
+            ['Refurbished and parts',['Tested refurbished servers','Spare power supplies and fans','RAID cards, memory and drives','Upgrades and rebuilds']]]},
+    'enterprise-servers':{tag:'Enterprise',img:'tower',svc:'Other enterprise server',title:'Non-AI and enterprise servers',
+      intro:'General repair and refurbishment for compute, storage and networking hardware from other major brands, rack or tower.',
+      chips:['HPE ProLiant','Lenovo ThinkSystem','Supermicro','Cisco UCS','Storage servers','Networking'],
+      cols:[['What we repair',['Motherboards and components','Power supplies and fans','Storage controllers and drives','Memory and CPU faults','Network cards']],
+            ['Common problems',['No power or no POST','Random reboots and crashes','Drive and array failures','Overheating','Failed network ports']],
+            ['Refurbished and parts',['Tested refurbished servers','Spare parts','Upgrades and rebuilds','End-of-life recycling']]]},
+    'recycling':{tag:'Recycling',img:'recycle',svc:'E-waste recycling',title:'E-waste recycling',
+      intro:'Hardware that can\'t be repaired is stripped for usable parts, and the rest goes to responsible recyclers. Pickup is available in Dallas–Fort Worth.',
+      chips:['Servers','GPUs','Boards','Power supplies','Cables','Networking'],
+      cols:[['What we accept',['Servers and GPUs, working or not','Circuit boards and components','Power supplies and cables','Networking equipment','Mixed bulk lots']],
+            ['How it works',['Send us a list of what you have','We arrange pickup in DFW or shipping','Usable parts are recovered for reuse','The rest goes to responsible recyclers']],
+            ['Before handover',['Wipe or remove all drives first','Remove asset tags if needed','Ask us about bulk clear-outs']]]}
+  };
+
+
+
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const tick='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const cross='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const tilde='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 10c2-3 4-3 6 0s4 3 6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  const arrow='<svg class="arw" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
+
+  /* mobile menu */
+  const nav=$('nav'),mb=$('menuBtn');
+  mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});
+  nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.textContent='Menu';}});
+
+  /* services list */
+  const svc=[['ai-servers','AI servers','8-GPU systems: baseboards, NVLink, power, cooling.','A100 · H100 · H200 · B200 · B300'],
+    ['gpu-repair','Data center GPUs','Board-level repair of PCIe cards and SXM modules.','A100 · H100 · H200 · B200 · B300'],
+    ['dell-servers','Dell PowerEdge','Repair, parts and refurbished units.','XE9680 · R650 · R750 · R760 · T640'],
+    ['enterprise-servers','Other enterprise servers','Compute, storage and networking from other brands.','HPE · Lenovo · Supermicro · Cisco'],
+    ['recycling','Buy-back and recycling','We buy what can be reused and recycle the rest.','Single units to full racks']];
+  $('svcList').innerHTML=svc.map(([k,h,p,m])=>`<a href="#${k}"><h3>${h}</h3><p>${p}</p><span class="m">${m}</span>${arrow}</a>`).join('');
+
+  /* hardware table */
+  const items=[
+    ['AI server','8-GPU A100 server','640 GB GPU memory','Ampere','ai-servers','AI server repair','A100'],
+    ['AI server','8-GPU H100 server','640 GB HBM3','Hopper','ai-servers','AI server repair','H100'],
+    ['AI server','8-GPU H200 server','1.1 TB HBM3e','Hopper','ai-servers','AI server repair','H200'],
+    ['AI server','8-GPU B200 server','Up to 1.5 TB HBM3e','Blackwell','ai-servers','AI server repair','B200'],
+    ['AI server','8-GPU B300 server','2.3 TB HBM3e','Blackwell Ultra','ai-servers','AI server repair','B300'],
+    ['GPU','A100','Up to 80 GB HBM2e','Ampere · PCIe, SXM','gpu-repair','Data center GPU repair','A100'],
+    ['GPU','H100','80 GB HBM3','Hopper · PCIe, SXM','gpu-repair','Data center GPU repair','H100'],
+    ['GPU','H200','141 GB HBM3e','Hopper · SXM, NVL','gpu-repair','Data center GPU repair','H200'],
+    ['GPU','B200','Up to 192 GB HBM3e','Blackwell · SXM','gpu-repair','Data center GPU repair','B200'],
+    ['GPU','B300','288 GB HBM3e','Blackwell Ultra · SXM','gpu-repair','Data center GPU repair','B300'],
+    ['Dell','PowerEdge XE9680','6U, 8 GPUs','AI training','dell-servers','Dell PowerEdge server','PowerEdge XE9680'],
+    ['Dell','PowerEdge R750 / R760','2U rack','General compute','dell-servers','Dell PowerEdge server','PowerEdge R750'],
+    ['Dell','PowerEdge R650 / R640','1U rack','Scale-out','dell-servers','Dell PowerEdge server','PowerEdge R650'],
+    ['Dell','PowerEdge T550 / T640','Tower','Office and edge','dell-servers','Dell PowerEdge server','PowerEdge T640'],
+    ['Enterprise','HPE ProLiant DL series','1U and 2U rack','General compute','enterprise-servers','Other enterprise server','HPE ProLiant'],
+    ['Enterprise','Lenovo ThinkSystem SR series','1U and 2U rack','General compute','enterprise-servers','Other enterprise server','Lenovo ThinkSystem'],
+    ['Enterprise','Supermicro GPU servers','4U and 8U rack','AI and HPC','enterprise-servers','Other enterprise server','Supermicro'],
+    ['Enterprise','Storage and file servers','Rack or tower','Storage','enterprise-servers','Other enterprise server','Storage server']];
+  const types=['All','AI server','GPU','Dell','Enterprise'],tl={'All':'All','AI server':'AI servers','GPU':'GPUs','Dell':'Dell','Enterprise':'Enterprise'};
+  let ty='All';
+  $('models').innerHTML=[...new Set(items.map(x=>x[6]))].map(m=>`<option value="${esc(m)}">`).join('');
+  $('seg').innerHTML=types.map(t=>`<button type="button" aria-pressed="${t===ty}">${tl[t]}</button>`).join('');
+  const drawHw=()=>{const q=$('q').value.trim().toLowerCase();
+    const rows=items.filter(x=>(ty==='All'||x[0]===ty)&&(!q||x.slice(0,4).join(' ').toLowerCase().includes(q)));
+    $('hwBody').innerHTML=rows.map(([t,n,m,g,pg,sv,md])=>`<tr><td>${n}</td><td>${tl[t]?.replace(/s$/,'')||t}</td><td>${m}</td><td>${g}</td><td><div class="acts"><a class="link" href="#${pg}">Details</a><a class="link" href="#quote" data-svc="${sv}" data-model="${md}">Quote</a></div></td></tr>`).join('');
+    $('hwEmpty').hidden=rows.length>0;$('qEcho').textContent=$('q').value;};
+  $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ty=types[[...$('seg').children].indexOf(b)];[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawHw();});
+  $('q').addEventListener('input',drawHw);
+  $('qClear').addEventListener('click',()=>{$('q').value='';drawHw();$('q').focus();});
+  drawHw();
+
+  /* comparison */
+  const opts=['Buy new','Manufacturer RMA','General repair shop','CoreCompute'];
+  const rows=[['Time back online',['s','Often months'],['s','Weeks'],['s','Unpredictable'],['y','Set in your quote']],
+    ['Cost',['n','Full new price'],['y','Free if covered'],['s','Low, but variable'],['y','Usually well below new']],
+    ['Out-of-warranty units',['n','Not applicable'],['n','Usually refused'],['y','Accepted'],['y','Accepted']],
+    ['Tested under AI workloads',['y','Factory tested'],['y','Yes'],['n','Rarely'],['y','Load tested']],
+    ['Full 8-GPU servers',['y','Yes'],['s','Depends on contract'],['n','No'],['y','Yes']],
+    ['The failed unit',['n','Becomes e-waste'],['s','Returned to maker'],['n','Often scrapped'],['y','Repaired, bought or recycled']]];
+  const ic={y:tick,n:cross,s:tilde},il={y:'Yes',n:'No',s:'Sometimes'};
+  $('cmp').innerHTML=`<thead><tr><th scope="col"><span class="sr">Criterion</span></th>${opts.map((o,k)=>`<th scope="col"${k===3?' class="us"':''}>${o}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(([t,v],k)=>`<td class="${k===3?'us ':''}"><span><i class="${t}" title="${il[t]}">${ic[t]}</i>${v}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
+
+  /* faq */
+  const faqs=[['Which GPUs do you repair?','Data center GPUs including A100, H100, H200, B200 and B300, as PCIe cards and SXM modules.'],
+    ['Do you repair complete AI servers?','Yes. We work on 8-GPU systems, including GPU baseboards, power, cooling, memory and networking.'],
+    ['How is the price set?','We diagnose first and send a fixed quote with the fault we found. No repair starts until you approve it.'],
+    ['What if the unit isn\'t worth repairing?','We tell you, and can make an offer to buy it or recycle it instead.'],
+    ['Can I ship hardware to you?','Yes, from anywhere in the US. In Dallas–Fort Worth we also offer drop-off and pickup.'],
+    ['What about data on drives?','Wipe or remove every drive before sending hardware to us, especially for resale or recycling.']];
+  const plus='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  $('faqList').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
+
+  /* quote form */
+  const f=$('qf'),done=$('done'),out=$('out');
+  const rules=[['fName','eName',v=>v?'':'Enter your name.'],['fEmail','eEmail',v=>!v?'Enter an email we can reply to.':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Check the email address, it looks incomplete.'],['fQty','eQty',v=>+v>=1?'':'Quantity must be at least 1.'],['fMsg','eMsg',v=>v.length>=10?'':'Describe the fault in a few words so we can quote it.']];
+  const check=(id,eid,fn)=>{const el=$(id),m=fn(el.value.trim());$(eid).textContent=m;el.setAttribute('aria-invalid',!!m);return !m;};
+  rules.forEach(r=>$(r[0]).addEventListener('blur',()=>{if($(r[0]).value)check(...r);}));
+  rules.forEach(r=>$(r[0]).addEventListener('input',()=>{if($(r[0]).getAttribute('aria-invalid')==='true')check(...r);}));
+  f.addEventListener('submit',e=>{e.preventDefault();const bad=rules.filter(r=>!check(...r));if(bad.length){$(bad[0][0]).focus();return;}
+    const v=id=>$(id).value.trim();
+    const text=`Name: ${v('fName')}\nEmail: ${v('fEmail')}\nService: ${v('fType')}\nModel: ${v('fModel')||'Not given'}\nForm factor: ${v('fForm')}\nQuantity: ${v('fQty')}\n\n${v('fMsg')}`;
+    out.textContent=text;$('mailBtn').href='mailto:core.wavecompute@gmail.com?subject='+encodeURIComponent('Quote request: '+v('fType'))+'&body='+encodeURIComponent(text);
+    f.hidden=true;done.hidden=false;$('copyMsg').textContent='';done.focus();});
+  $('editBtn').addEventListener('click',()=>{done.hidden=true;f.hidden=false;$('fMsg').focus();});
+  $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.textContent);$('copyMsg').textContent='Copied. Paste it into an email to core.wavecompute@gmail.com.';}catch{$('copyMsg').textContent='Copy isn\'t available here. Select the text above and copy it.';}});
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(!a)return;$('fType').value=a.dataset.svc;$('fModel').value=a.dataset.model||'';if(!f.hidden)return;done.hidden=true;f.hidden=false;});
+
+  /* bench simulation */
+  {
+  let tr='';for(let x=60;x<560;x+=24)tr+=`<path d="M${x} 40V100"/>`;$('kTr').innerHTML=tr+'<path d="M60 380H540M40 210H140M460 210H560"/>';
+  let cp='';for(let x=124;x<480;x+=22)cp+=`<rect x="${x}" y="296" width="10" height="8" rx="1.5"/>`;$('kCaps').innerHTML=cp;
+  let id='';for(let k=0;k<12;k++)id+=`<rect x="${120+k*30}" y="320" width="22" height="22" rx="3" fill="#3a4550" stroke="#56636f"/>`;$('kInd').innerHTML=id;
+  const ind=$('kInd').children[7];
+  const st=['Scan','Fault found','Rework','Load test','Passed'],ends=[3000,5000,9000,14000,18000];
+  $('kSteps').innerHTML=st.map((n,k)=>`<li><b>${k+1}</b>${n}</li>`).join('');
+  const logs=[[200,'','connect bench-2 … ok'],[900,'','gpu detected · H100 SXM'],[1600,'','scan power / memory / thermals'],[3000,'f','fault: power stage 7 out of spec'],[3800,'','quote approved by customer'],[5000,'','rework power stage 7'],[8600,'','inspection ok'],[9200,'','load test 100%'],[13400,'','temps stable · 0 memory errors'],[14200,'k','PASS · ready to ship']];
+  const L=$('kLog'),S=id=>$(id);let t0=performance.now(),shown=0,last=-1,on=false,paused=false,pausedAt=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const render=t=>{if(t<last){shown=0;L.textContent='';}last=t;
+    while(shown<logs.length&&logs[shown][0]<=t){const[,c,m]=logs[shown++];const p=document.createElement('p');if(c)p.className=c;p.textContent=m;L.append(p);while(L.children.length>7)L.firstChild.remove();}
+    const si=ends.findIndex(e=>t<e);
+    [...$('kSteps').children].forEach((li,k)=>li.className=k<si?'done':k===si?(k===1?'flt':k===4?'done':'on'):'');
+    const state=si===4?['ok','Passed']:si===1?['','Fault found']:si===2?['','Rework']:si===3?['','Load test']:['','Scanning'];
+    S('bState').className='bstate '+state[0];S('bStateTxt').textContent=state[1];
+    S('kScanEl').setAttribute('opacity',t<3000?1:0);S('kScanEl').setAttribute('y',t<3000?-60+t/3000*440:-60);
+    S('kRet').setAttribute('opacity',t>=3000&&t<5000?.6+.4*Math.sin(t/100):0);
+    S('kHotEl').setAttribute('opacity',t>=2700&&t<5400?.85:t>=5400&&t<9000?Math.max(0,.85-(t-5400)/3600):0);
+    ind.setAttribute('fill',t>=3000&&t<8600?'#6a4a28':'#3a4550');
+    const r=t>=5000&&t<8600;S('kLas').setAttribute('opacity',r?.75+.25*Math.sin(t/45):0);
+    S('kSpk').innerHTML=r?Array.from({length:8},()=>{const a=Math.random()*6.28,d=6+Math.random()*22;return `<circle cx="${(341+Math.cos(a)*d).toFixed(1)}" cy="${(331+Math.sin(a)*d*.6-5).toFixed(1)}" r="${(Math.random()*1.6+.5).toFixed(1)}" fill="${Math.random()<.5?'#fff':'#ffc27a'}"/>`}).join(''):'';
+    const s=t>=9000&&t<14000,a=t>=14000;
+    const temp=t<9000?34:s?34+37*(1-Math.exp(-(t-9000)/1400)):Math.max(38,71-(t-14000)/110);
+    const pw=t<9000?62:s?60+630*(1-Math.exp(-(t-9000)/500)):Math.max(70,690-(t-14000)/4);
+    S('kHeatEl').setAttribute('opacity',s?Math.min(.8,(t-9000)/2500):a?Math.max(0,.8-(t-14000)/1500):0);
+    S('kT').textContent=Math.round(temp)+'°C';S('kP').textContent=Math.round(pw)+' W';S('kE').textContent=t<9000?'–':'0';};
+  const loop=now=>{if(!on||paused)return;render((now-t0)%18000);requestAnimationFrame(loop);};
+  if(reduce){render(15500);$('kPause').hidden=true;}
+  else{new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(loop);}else if(!v)on=false;}).observe(document.querySelector('.bench'));
+    $('kPause').addEventListener('click',e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause';e.target.setAttribute('aria-pressed',paused);if(paused)pausedAt=performance.now();else{t0+=performance.now()-pausedAt;requestAnimationFrame(loop);}});}
+  render(0);
+  }
+
+  /* detail pages */
+  const home=$('home'),det=$('detail');
+  const renderDetail=k=>{const p=pages[k];
+    det.innerHTML=`<section class="band"><div class="wrap"><p class="crumb"><a href="#services">Services</a> / ${p.tag}</p>
+      <div class="dgrid"><div><h1>${p.title}</h1><p class="lead">${p.intro}</p><div class="models"><b>Covers</b>${p.chips.join(', ')}</div><div class="cta"><a class="btn" href="#quote" data-svc="${p.svc}">Get a quote</a><a class="btn alt" href="#sell">Sell us this hardware</a></div></div><div class="dart">${art[p.img]()}</div></div></div></section>
+      <section class="band" style="padding-top:0"><div class="wrap"><div class="dcols">${p.cols.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+      <section class="band" style="padding-top:0"><div class="wrap dnext"><nav aria-label="Other services">${Object.keys(pages).filter(x=>x!==k).map(x=>`<a class="link" href="#${x}">${pages[x].tag}</a>`).join('')}</nav><a class="btn" href="#quote" data-svc="${p.svc}">Request a quote</a></div></section>`;};
+  const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
+    if(pages[h]){renderDetail(h);home.hidden=true;det.hidden=false;document.title=pages[h].title+' · CoreCompute';window.scrollTo(0,0);det.focus({preventScroll:true});}
+    else{const was=home.hidden;home.hidden=false;det.hidden=true;document.title='CoreCompute';const el=h&&$(h);if(el)el.scrollIntoView();else if(was)window.scrollTo(0,0);}};
+  addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
